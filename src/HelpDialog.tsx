@@ -106,6 +106,22 @@ const HelpDialog: React.FC<Props> = ({ open, onClose }) => {
                             <DiceRow values={[1, 1, 2, 2, 3, 3]} /> = 1,000 points
                         </Box>
                     </Box>
+
+                    <Typography paragraph sx={{ mt: 2 }}>
+                        <strong>All in one roll:</strong>
+                    </Typography>
+                    <Typography paragraph>
+                        A combination only counts when all of its dice come from the same roll.
+                        Dice you set aside earlier in the turn do not combine with dice from a later roll.
+                    </Typography>
+                    <Box sx={{ pl: 2, display: 'flex', flexDirection: 'column', gap: 1 }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
+                            One roll: <DiceRow values={[5, 5, 5, 5]} /> = 1,000 points
+                        </Box>
+                        <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
+                            Two rolls: <DiceRow values={[5, 5, 5]} /> then <Dice value={5} /> = 500 + 50 = 550 points
+                        </Box>
+                    </Box>
                 </Box>
 
                 <Divider sx={{ my: 2 }} />
